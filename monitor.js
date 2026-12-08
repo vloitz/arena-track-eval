@@ -219,7 +219,7 @@ function juzgarTrack(track, statsActuales, diasAntiguedad) {
         else if (factorCrecimiento >= 2) {
             resultado.razon = `🚀 Impulso mantenido: ${mensajeCrecimiento}`;
         }
-    } else if (diasAntiguedad >= UMBRALES.E3_DIAS_MIN && diasAntiguedad < 40) {
+    } else if (diasAntiguedad >= UMBRALES.E3_DIAS_MIN && track.fase !== 'repechaje') {
         // =================================================================================================
         // 🚉 ESTACIÓN 3: EL JUICIO FINAL (Día 21+) - FIN DE TEMPORADA 1
         // =================================================================================================
@@ -350,7 +350,7 @@ async function fetchConReintento(url, titulo) {
                     'Accept-Language': 'es-PE,es;q=0.9,en-US;q=0.8,en;q=0.7',
                     'Sec-Fetch-Mode': 'navigate'
                 },
-                timeout: 10000
+                signal: AbortSignal.timeout(10000)
             });
 
             if (response.status === 404 || response.status === 410) return '404';
